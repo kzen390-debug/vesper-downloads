@@ -1,0 +1,12 @@
+{
+  "name": "vesper-downloads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official download portal for Vesper — offline-first worship presentation and choir rehearsal platform.",
+  "scripts": {
+    "test": "node --test tests/release-logic.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
