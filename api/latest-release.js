@@ -1,7 +1,7 @@
 const REPO_OWNER = "kzen390-debug";
 const REPO_NAME = "vesper";
 const LATEST_RELEASE_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
-const RELEASES_LIST_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=10`;
+const RELEASES_LIST_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=100`;
 const TRUSTED_DOWNLOAD_HOST = "github.com";
 const EXCLUDED_APK_TOKENS = /(^|[-_.])(debug|unsigned|androidtest|test)([-_.]|$)/i;
 
@@ -54,7 +54,23 @@ function selectApkAsset(assets, tagName = "") {
   return vesperNamed || validApks[0];
 }
 
-function formatReleasePayload(release) {
+function countReleaseApkDownloads(release) {
+  if (!release || release.draft || release.prerelease || !Array.isArray(release.assets)) {
+    return 0;
+  }
+  return release.assets.reduce((sum, asset) => {
+    if (!isReleaseApkAsset(asset)) return sum;
+    const count = Number(asset.download_count);
+    return sum + (Number.isFinite(count) && count > 0 ? count : 0);
+  }, 0);
+}
+
+function countTotalApkDownloads(releases) {
+  if (!Array.isArray(releases)) return 0;
+  return releases.reduce((sum, rel) => sum + countReleaseApkDownloads(rel), 0);
+}
+
+function formatReleasePayload(release, totalDownloads = null) {
   if (!release || release.draft || release.prerelease) {
     return {
       status: "unavailable",
@@ -77,12 +93,22 @@ function formatReleasePayload(release) {
       a.name.toLowerCase() !== "vesper-latest.apk"
   );
 
+  const latestDownloads = countReleaseApkDownloads(release);
+  const resolvedTotal =
+    typeof totalDownloads === "number" && Number.isFinite(totalDownloads) && totalDownloads >= latestDownloads
+      ? totalDownloads
+      : latestDownloads;
+
   return {
     status: "ok",
     release: {
       version: release.tag_name,
       name: release.name || `Vesper ${release.tag_name}`,
       publishedAt: release.published_at || null,
+      downloads: {
+        total: resolvedTotal,
+        latest: latestDownloads
+      },
       apk: {
         name: apk.name,
         versionedName: versionedApk ? versionedApk.name : apk.name,
@@ -110,9 +136,12 @@ async function handler(req, res) {
   }
 
   try {
-    let release = null;
-    const latestResp = await fetchJson(LATEST_RELEASE_URL);
+    const [latestResp, listResp] = await Promise.all([
+      fetchJson(LATEST_RELEASE_URL),
+      fetchJson(RELEASES_LIST_URL).catch(() => null)
+    ]);
 
+    let release = null;
     if (latestResp.ok) {
       const data = await latestResp.json();
       if (data && !data.draft && !data.prerelease) {
@@ -125,14 +154,16 @@ async function handler(req, res) {
       });
     }
 
-    if (!release) {
-      const listResp = await fetchJson(RELEASES_LIST_URL);
-      if (listResp.ok) {
-        const list = await listResp.json();
-        if (Array.isArray(list)) {
-          release = list.find((r) => r && !r.draft && !r.prerelease) || null;
-        }
+    let releasesList = null;
+    if (listResp && listResp.ok) {
+      const parsedList = await listResp.json();
+      if (Array.isArray(parsedList)) {
+        releasesList = parsedList;
       }
+    }
+
+    if (!release && releasesList) {
+      release = releasesList.find((r) => r && !r.draft && !r.prerelease) || null;
     }
 
     if (!release) {
@@ -142,7 +173,8 @@ async function handler(req, res) {
       });
     }
 
-    const payload = formatReleasePayload(release);
+    const totalDownloads = releasesList ? countTotalApkDownloads(releasesList) : null;
+    const payload = formatReleasePayload(release, totalDownloads);
     return res.status(200).json(payload);
   } catch {
     return res.status(502).json({
@@ -156,4 +188,6 @@ module.exports = handler;
 module.exports.isTrustedGithubUrl = isTrustedGithubUrl;
 module.exports.isReleaseApkAsset = isReleaseApkAsset;
 module.exports.selectApkAsset = selectApkAsset;
+module.exports.countReleaseApkDownloads = countReleaseApkDownloads;
+module.exports.countTotalApkDownloads = countTotalApkDownloads;
 module.exports.formatReleasePayload = formatReleasePayload;

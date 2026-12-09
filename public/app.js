@@ -18,6 +18,7 @@ const els = {
   metricVersion: document.getElementById("metric-version"),
   metricDate: document.getElementById("metric-date"),
   metricSize: document.getElementById("metric-size"),
+  metricDownloads: document.getElementById("metric-downloads"),
   metricFile: document.getElementById("metric-file"),
   footerYear: document.getElementById("footer-year")
 };
@@ -28,6 +29,12 @@ function formatBytes(bytes) {
   const mb = value / (1024 * 1024);
   if (mb >= 1) return `${mb.toFixed(1)} MB`;
   return `${Math.round(value / 1024)} KB`;
+}
+
+function formatDownloads(count) {
+  const value = Number(count);
+  if (!Number.isFinite(value) || value < 0) return "—";
+  return new Intl.NumberFormat("en-US").format(Math.floor(value));
 }
 
 function formatDate(isoString) {
@@ -83,13 +90,23 @@ function renderRelease(release) {
 
   setDownloadLinks(downloadUrl, apkName);
 
-  els.heroMeta.textContent = `${version} · ${formattedSize} · Released ${formattedDate}`;
+  const totalDownloads = release.downloads?.total;
+  const formattedDownloads = formatDownloads(totalDownloads);
+  const downloadsSummary =
+    typeof totalDownloads === "number" && Number.isFinite(totalDownloads)
+      ? ` · ${formattedDownloads} ${totalDownloads === 1 ? "download" : "downloads"}`
+      : "";
+
+  els.heroMeta.textContent = `${version} · ${formattedSize}${downloadsSummary} · Released ${formattedDate}`;
   els.releaseName.textContent = release.name || `Vesper ${version}`;
   els.releaseMetaLine.textContent = `Direct signed Android package (${apkName})`;
 
   els.metricVersion.textContent = version;
   els.metricDate.textContent = formattedDate;
   els.metricSize.textContent = formattedSize;
+  if (els.metricDownloads) {
+    els.metricDownloads.textContent = formattedDownloads;
+  }
   els.metricFile.textContent = apkName;
 
   showState("ready");
