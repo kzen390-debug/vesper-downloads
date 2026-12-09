@@ -12,13 +12,16 @@
   <meta property="og:title" content="Vesper — Worship without limits">
   <meta property="og:description" content="Download the latest official Android release of Vesper. Offline-first Scripture presentation, worship service management, HDMI projection, and ChoirSync rehearsal.">
   <meta property="og:site_name" content="Vesper">
+  <meta property="og:image" content="https://vesper-downloads.vercel.app/vesper-icon.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Vesper — Worship without limits">
   <meta name="twitter:description" content="Offline-first worship presentation platform for Android. Direct official APK download.">
+  <meta name="twitter:image" content="https://vesper-downloads.vercel.app/vesper-icon.png">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/vesper-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,12 +34,7 @@
     <div class="container header-inner">
       <a href="#home" class="brand" aria-label="Vesper Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <rect width="64" height="64" rx="16" fill="#171A21"/>
-            <rect x="2" y="2" width="60" height="60" rx="14" stroke="#C9A465" stroke-opacity="0.4" stroke-width="2"/>
-            <path d="M18 19L32 47L46 19" stroke="#F3EFE6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="32" cy="18" r="3.5" fill="#C9A465"/>
-          </svg>
+          <img src="/favicon.svg" alt="" width="28" height="28" style="display:block;border-radius:7px;">
         </span>
         <span class="brand-name">Vesper</span>
       </a>
@@ -377,7 +375,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">Vesper</span>
+        <span class="brand" style="margin-bottom:0.5rem;display:inline-flex;align-items:center;gap:0.6rem;">
+          <img src="/favicon.svg" alt="" width="24" height="24" style="display:block;border-radius:6px;">
+          <span class="brand-name">Vesper</span>
+        </span>
         <p>Offline-first worship presentation and choir rehearsal platform.</p>
         <p class="footer-platforms">Android: Available Now · Desktop: Coming Soon · iOS: Coming Soon</p>
       </div>
