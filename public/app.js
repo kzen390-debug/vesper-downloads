@@ -4,7 +4,6 @@ const els = {
   navToggle: document.getElementById("nav-toggle"),
   siteNav: document.getElementById("site-nav"),
   heroDownloadBtn: document.getElementById("hero-download-btn"),
-  heroDownloadLabel: document.getElementById("hero-download-label"),
   heroMeta: document.getElementById("hero-meta"),
   platformAndroidBtn: document.getElementById("platform-android-btn"),
   releaseLoading: document.getElementById("release-loading"),
@@ -16,19 +15,10 @@ const els = {
   releaseName: document.getElementById("release-name"),
   releaseMetaLine: document.getElementById("release-meta-line"),
   primaryApkBtn: document.getElementById("primary-apk-btn"),
-  releaseNotesLink: document.getElementById("release-notes-link"),
   metricVersion: document.getElementById("metric-version"),
   metricDate: document.getElementById("metric-date"),
   metricSize: document.getElementById("metric-size"),
   metricFile: document.getElementById("metric-file"),
-  checksumValue: document.getElementById("checksum-value"),
-  checksumUnavailableNote: document.getElementById("checksum-unavailable-note"),
-  checksumSourceLink: document.getElementById("checksum-source-link"),
-  copyChecksumBtn: document.getElementById("copy-checksum-btn"),
-  releaseNotesDrawer: document.getElementById("release-notes-drawer"),
-  releaseNotesBody: document.getElementById("release-notes-body"),
-  cmdUnix: document.getElementById("cmd-unix"),
-  cmdWin: document.getElementById("cmd-win"),
   footerYear: document.getElementById("footer-year")
 };
 
@@ -85,8 +75,8 @@ function renderRelease(release) {
 
   if (!downloadUrl) {
     renderUnavailable(
-      "APK asset unavailable",
-      "The latest stable release does not currently include a verified Android APK."
+      "APK currently unavailable",
+      "The latest stable release does not currently include an Android APK."
     );
     return;
   }
@@ -96,42 +86,11 @@ function renderRelease(release) {
   els.heroMeta.textContent = `${version} · ${formattedSize} · Released ${formattedDate}`;
   els.releaseName.textContent = release.name || `Vesper ${version}`;
   els.releaseMetaLine.textContent = `Direct signed Android package (${apkName})`;
-  els.releaseNotesLink.setAttribute("href", release.releaseUrl);
 
   els.metricVersion.textContent = version;
   els.metricDate.textContent = formattedDate;
   els.metricSize.textContent = formattedSize;
   els.metricFile.textContent = apkName;
-
-  if (els.cmdUnix) els.cmdUnix.textContent = `shasum -a 256 ${apkName}`;
-  if (els.cmdWin) els.cmdWin.textContent = `Get-FileHash .\\${apkName} -Algorithm SHA256`;
-
-  if (release.checksum && release.checksum.value) {
-    els.checksumValue.textContent = release.checksum.value;
-    els.checksumValue.classList.remove("hidden");
-    els.checksumUnavailableNote.classList.add("hidden");
-    els.copyChecksumBtn.classList.remove("hidden");
-    els.copyChecksumBtn.dataset.checksum = release.checksum.value;
-
-    if (release.checksum.sourceUrl) {
-      els.checksumSourceLink.setAttribute("href", release.checksum.sourceUrl);
-      els.checksumSourceLink.classList.remove("hidden");
-    } else {
-      els.checksumSourceLink.classList.add("hidden");
-    }
-  } else {
-    els.checksumValue.classList.add("hidden");
-    els.checksumUnavailableNote.classList.remove("hidden");
-    els.copyChecksumBtn.classList.add("hidden");
-    els.checksumSourceLink.classList.add("hidden");
-  }
-
-  if (release.notes) {
-    els.releaseNotesBody.textContent = release.notes;
-    els.releaseNotesDrawer.classList.remove("hidden");
-  } else {
-    els.releaseNotesDrawer.classList.add("hidden");
-  }
 
   showState("ready");
 }
@@ -165,12 +124,12 @@ async function loadLatestRelease() {
 
     renderUnavailable(
       "No stable release available",
-      payload.error || "No stable Android release was returned by GitHub Releases."
+      payload.error || "No stable Android release is currently available."
     );
   } catch {
     renderUnavailable(
-      "Unable to reach release service",
-      "GitHub Releases metadata could not be loaded right now. You can retry or open GitHub Releases directly."
+      "Unable to load release info",
+      "Release information could not be loaded right now. Please try again in a moment."
     );
   }
 }
@@ -191,26 +150,6 @@ function initNavigation() {
   });
 }
 
-function initChecksumCopy() {
-  if (!els.copyChecksumBtn) return;
-  els.copyChecksumBtn.addEventListener("click", async () => {
-    const value = els.copyChecksumBtn.dataset.checksum;
-    if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      els.copyChecksumBtn.textContent = "Copied";
-      setTimeout(() => {
-        els.copyChecksumBtn.textContent = "Copy";
-      }, 1800);
-    } catch {
-      els.copyChecksumBtn.textContent = "Copy failed";
-      setTimeout(() => {
-        els.copyChecksumBtn.textContent = "Copy";
-      }, 1800);
-    }
-  });
-}
-
 if (els.footerYear) {
   els.footerYear.textContent = String(new Date().getFullYear());
 }
@@ -220,5 +159,4 @@ if (els.retryBtn) {
 }
 
 initNavigation();
-initChecksumCopy();
 loadLatestRelease();

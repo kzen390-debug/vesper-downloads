@@ -16,7 +16,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Vesper — Worship without limits">
-  <meta name="twitter:description" content="Offline-first worship presentation platform for Android. Direct verified APK download.">
+  <meta name="twitter:description" content="Offline-first worship presentation platform for Android. Direct official APK download.">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,12 +60,6 @@
         <a href="#platforms">Platforms</a>
         <a href="#install">Installation Guide</a>
         <a href="#about">About</a>
-        <a
-          href="https://github.com/kzen390-debug/vesper"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nav-external"
-        >Source Code</a>
       </nav>
     </div>
   </header>
@@ -113,7 +107,7 @@
           <p class="eyebrow">Official Release</p>
           <h2>Direct Android Download</h2>
           <p class="section-lead">
-            Retrieved directly from the latest stable release of Vesper on GitHub Releases. No account or store redirect required.
+            Download the latest official Android release of Vesper directly. No account or store redirect required.
           </p>
         </div>
 
@@ -122,7 +116,7 @@
             <div class="spinner" aria-hidden="true"></div>
             <div>
               <p class="state-title">Loading latest stable release</p>
-              <p class="state-sub">Fetching verified release metadata and SHA-256 checksum…</p>
+              <p class="state-sub">Fetching latest release information…</p>
             </div>
           </div>
 
@@ -145,13 +139,6 @@
                   </svg>
                   <span>Download APK</span>
                 </a>
-                <a
-                  id="release-notes-link"
-                  href="https://github.com/kzen390-debug/vesper/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost"
-                >Release Notes</a>
               </div>
             </div>
 
@@ -173,31 +160,6 @@
                 <dd id="metric-file" class="mono">—</dd>
               </div>
             </dl>
-
-            <div class="checksum-box" id="checksum-box">
-              <div class="checksum-header">
-                <span class="checksum-label">SHA-256 Checksum</span>
-                <div class="checksum-actions">
-                  <button type="button" class="btn-inline" id="copy-checksum-btn">Copy</button>
-                  <a
-                    id="checksum-source-link"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-inline hidden"
-                  >SHA256SUMS.txt</a>
-                </div>
-              </div>
-              <code class="checksum-value" id="checksum-value">—</code>
-              <p class="checksum-note hidden" id="checksum-unavailable-note">
-                No SHA-256 checksum file was published for this release.
-              </p>
-            </div>
-
-            <details class="release-notes-drawer hidden" id="release-notes-drawer">
-              <summary>View release notes</summary>
-              <div class="release-notes-body" id="release-notes-body"></div>
-            </details>
           </div>
 
           <div class="release-state hidden" id="release-error">
@@ -208,12 +170,6 @@
               </p>
               <div class="error-actions">
                 <button type="button" class="btn btn-secondary" id="retry-release-btn">Retry</button>
-                <a
-                  href="https://github.com/kzen390-debug/vesper/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost"
-                >Open GitHub Releases</a>
               </div>
             </div>
           </div>
@@ -292,7 +248,7 @@
           <p class="eyebrow">Capabilities</p>
           <h2>Built for live worship and choir rehearsal</h2>
           <p class="section-lead">
-            Powered by a shared Rust core and a native Android interface, engineered to work reliably without an internet connection.
+            Engineered to keep Scripture projection, worship services, and multi-device choir rehearsals fast and dependable offline.
           </p>
         </div>
 
@@ -314,12 +270,12 @@
 
           <article class="feature-card">
             <h3>ChoirSync Host &amp; Listener</h3>
-            <p>Host multi-part rehearsals over local Wi-Fi or Android hotspot with automatic LAN discovery, 6-digit pairing codes, host approval, and bearer-token sessions.</p>
+            <p>Host multi-part rehearsals over local Wi-Fi or Android hotspot with automatic LAN discovery, 6-digit pairing codes, host approval, and protected local sessions.</p>
           </article>
 
           <article class="feature-card">
             <h3>Multi-Part Audio Playback</h3>
-            <p>Assign and play individual vocal tracks with automatic NTP clock synchronization and playback drift correction across paired devices.</p>
+            <p>Assign and play individual vocal tracks with automatic clock synchronization and playback drift correction across paired devices.</p>
           </article>
 
           <article class="feature-card">
@@ -334,7 +290,7 @@
 
           <article class="feature-card">
             <h3>Connected Worship Devices</h3>
-            <p>Coordinate screens and singers on local networks, share APKs offline over temporary token-protected LAN links, and verify updates via SHA-256.</p>
+            <p>Coordinate screens and singers on local networks, share the installer offline over local Wi-Fi, and receive verified in-app updates.</p>
           </article>
         </div>
       </div>
@@ -346,67 +302,47 @@
           <p class="eyebrow">Setup</p>
           <h2>Android Installation Guide</h2>
           <p class="section-lead">
-            Vesper is currently distributed directly through GitHub Releases and is not yet available through Google Play Store.
+            Vesper is distributed directly as an official Android installer package (APK) and is not yet available through Google Play Store.
           </p>
         </div>
 
-        <div class="install-layout">
-          <ol class="install-steps">
-            <li>
-              <span class="step-num" aria-hidden="true">01</span>
-              <div>
-                <h3>Download the latest Vesper APK</h3>
-                <p>Tap <strong>Download for Android</strong> above to save the signed release package directly to your device.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">02</span>
-              <div>
-                <h3>Open the downloaded APK</h3>
-                <p>Open the completed file from your browser downloads bar or your device’s Files app.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">03</span>
-              <div>
-                <h3>Allow installation from the relevant source</h3>
-                <p>If Android prompts for permission, enable <em>Allow from this source</em> for your browser or file manager.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">04</span>
-              <div>
-                <h3>Follow the installation instructions</h3>
-                <p>Confirm the Android installer prompt to install or update Vesper in place.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">05</span>
-              <div>
-                <h3>Launch Vesper</h3>
-                <p>Open Vesper from your home screen or app drawer. Built-in Scripture and hymn libraries are ready offline.</p>
-              </div>
-            </li>
-          </ol>
-
-          <aside class="verify-card" id="verify-checksum">
-            <h3>Verify APK Integrity (SHA-256)</h3>
-            <p>
-              Every official release publishes a <code>SHA256SUMS.txt</code> manifest so you can confirm the downloaded APK matches the signed build.
-            </p>
-            <div class="code-group">
-              <span class="code-label">macOS / Linux</span>
-              <pre><code id="cmd-unix">shasum -a 256 Vesper-latest.apk</code></pre>
+        <ol class="install-steps install-steps-single">
+          <li>
+            <span class="step-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Download the latest Vesper APK</h3>
+              <p>Tap <strong>Download for Android</strong> above to save the signed release package directly to your device.</p>
             </div>
-            <div class="code-group">
-              <span class="code-label">Windows PowerShell</span>
-              <pre><code id="cmd-win">Get-FileHash .\Vesper-latest.apk -Algorithm SHA256</code></pre>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Open the downloaded APK</h3>
+              <p>Open the completed file from your browser downloads bar or your device’s Files app.</p>
             </div>
-            <p class="verify-footnote" id="verify-expected-note">
-              Compare the output with the SHA-256 checksum displayed in the Download section above.
-            </p>
-          </aside>
-        </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Allow installation from the relevant source</h3>
+              <p>If Android prompts for permission, enable <em>Allow from this source</em> for your browser or file manager.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Follow the installation instructions</h3>
+              <p>Confirm the Android installer prompt to install or update Vesper in place.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">05</span>
+            <div>
+              <h3>Launch Vesper</h3>
+              <p>Open Vesper from your home screen or app drawer. Built-in Scripture and hymn libraries are ready offline.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -417,7 +353,7 @@
             <p class="eyebrow">About Vesper</p>
             <h2>Word and worship, in sync.</h2>
             <p class="about-copy">
-              Vesper is an offline-first worship presentation and choir rehearsal platform designed to keep Scripture projection, service order, and multi-device rehearsals dependable even without internet access. Its core engine is written in Rust and paired with a native Kotlin and Jetpack Compose Android application.
+              Vesper is an offline-first worship presentation and choir rehearsal platform designed to keep Scripture projection, service order, and multi-device rehearsals dependable even without internet access.
             </p>
             <p class="about-copy">
               Built-in KJV and Tagalog (Ang Biblia) Scripture resources are Public Domain. Hiligaynon Scripture resources are from Biblica® Libre Ang Pulong Sang Dios (CC BY-SA 4.0 © Biblica, Inc.).
@@ -425,19 +361,13 @@
           </div>
 
           <div class="privacy-card">
-            <h3>Privacy &amp; Open Source</h3>
+            <h3>Privacy &amp; Offline First</h3>
             <ul class="privacy-list">
-              <li>Offline-first local storage with atomic SHA-256 state verification.</li>
+              <li>Offline-first local storage so Scripture, hymns, and services stay ready without internet.</li>
               <li>No accounts, registration, advertising, or third-party tracking.</li>
-              <li>Release updates verify HTTPS GitHub hosts and SHA-256 checksums before installation.</li>
-              <li>Full application source code and release history are publicly inspectable on GitHub.</li>
+              <li>Signed official Android releases with built-in update checks.</li>
+              <li>Built and maintained by Kael for churches and choirs.</li>
             </ul>
-            <a
-              href="https://github.com/kzen390-debug/vesper"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary"
-            >Inspect Source Code on GitHub</a>
           </div>
         </div>
       </div>
@@ -459,18 +389,13 @@
           <a href="#features">Features</a>
           <a href="#platforms">Platforms</a>
           <a href="#install">Installation Guide</a>
-        </div>
-        <div class="footer-col">
-          <h4>Project</h4>
-          <a href="https://github.com/kzen390-debug/vesper" target="_blank" rel="noopener noreferrer">Vesper Source Code</a>
-          <a href="https://github.com/kzen390-debug/vesper/releases/latest" target="_blank" rel="noopener noreferrer">Latest Release</a>
-          <a href="https://github.com/kzen390-debug/vesper-downloads" target="_blank" rel="noopener noreferrer">Website Repository</a>
+          <a href="#about">About</a>
         </div>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>© <span id="footer-year">2026</span> Vesper. Distributed directly via GitHub Releases.</p>
+      <p>© <span id="footer-year">2026</span> Vesper. All rights reserved.</p>
     </div>
   </footer>
 

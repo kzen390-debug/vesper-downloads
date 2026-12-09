@@ -236,3 +236,5 @@ code, pre { font-family: var(--font-mono); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.install-steps-single { max-width: 760px; }

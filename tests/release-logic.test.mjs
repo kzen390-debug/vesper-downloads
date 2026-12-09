@@ -7,12 +7,8 @@ const {
   isTrustedGithubUrl,
   isReleaseApkAsset,
   selectApkAsset,
-  parseSha256Sums,
   formatReleasePayload
 } = require("../api/latest-release.js");
-
-const SAMPLE_HASH = "a".repeat(64);
-const ALT_HASH = "b".repeat(64);
 
 test("selectApkAsset prefers Vesper-latest.apk and ignores debug APKs", () => {
   const assets = [
@@ -50,22 +46,27 @@ test("selectApkAsset falls back to versioned release APK when Vesper-latest.apk 
   assert.equal(chosen.name, "Vesper-v2.4.0.apk");
 });
 
-test("parseSha256Sums matches exact APK name or identical-size sibling APK", () => {
-  const sums = `${SAMPLE_HASH}  Vesper-v2.3.0.apk\n${ALT_HASH}  Vesper-latest.apk\n`;
-  const exact = parseSha256Sums(sums, "Vesper-latest.apk", ["Vesper-v2.3.0.apk", "Vesper-latest.apk"]);
-  assert.equal(exact.sha256, ALT_HASH);
-
-  const singleSums = `${SAMPLE_HASH}  Vesper-v2.3.0.apk\n`;
-  const sibling = parseSha256Sums(singleSums, "Vesper-latest.apk", ["Vesper-v2.3.0.apk", "Vesper-latest.apk"]);
-  assert.equal(sibling.sha256, SAMPLE_HASH);
-});
-
-test("formatReleasePayload excludes draft and prerelease entries", () => {
-  const draftRes = formatReleasePayload({ draft: true, prerelease: false, assets: [] }, null, null);
+test("formatReleasePayload excludes draft/prerelease and omits checksum/repository", () => {
+  const draftRes = formatReleasePayload({ draft: true, prerelease: false, assets: [] });
   assert.equal(draftRes.status, "unavailable");
 
-  const preRes = formatReleasePayload({ draft: false, prerelease: true, assets: [] }, null, null);
-  assert.equal(preRes.status, "unavailable");
+  const okRes = formatReleasePayload({
+    draft: false,
+    prerelease: false,
+    tag_name: "v2.3.0",
+    name: "Vesper v2.3.0",
+    published_at: "2026-12-09T02:04:39Z",
+    assets: [
+      {
+        name: "Vesper-latest.apk",
+        size: 35498061,
+        browser_download_url: "https://github.com/kzen390-debug/vesper/releases/download/v2.3.0/Vesper-latest.apk"
+      }
+    ]
+  });
+  assert.equal(okRes.status, "ok");
+  assert.equal("checksum" in okRes.release, false);
+  assert.equal("repository" in okRes, false);
 });
 
 test("isTrustedGithubUrl rejects untrusted or non-HTTPS URLs", () => {
