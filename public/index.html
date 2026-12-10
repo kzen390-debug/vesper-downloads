@@ -58,6 +58,7 @@
         <a href="#platforms">Platforms</a>
         <a href="#install">Installation Guide</a>
         <a href="#about">About</a>
+        <a href="/donate" class="nav-donate-link">Donate</a>
       </nav>
     </div>
   </header>
@@ -371,13 +372,24 @@
               <li>Built and maintained by Kael, a student developer, to stay free and ad-free for churches and choirs.</li>
               <li>Need help, found a bug, or have a suggestion? Email <a href="mailto:delapuertaroniel@gmail.com" style="color:var(--gold);text-decoration:underline;">delapuertaroniel@gmail.com</a> or message the <a href="https://www.facebook.com/1521247731070759" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Vesper Facebook Page</a>.</li>
             </ul>
-            <div style="margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
-              <img src="/gcash-donate-qr.png" alt="GCash / InstaPay Donation QR Code for Kael" style="width:136px;height:auto;border-radius:12px;background:#fff;padding:6px;display:block;">
-              <div style="flex:1;min-width:190px;">
-                <h4 style="margin:0 0 0.35rem;font-size:1rem;color:var(--text-primary,#f5f2eb);">Support Vesper</h4>
-                <p style="margin:0;font-size:0.88rem;line-height:1.5;color:var(--text-secondary,#b8b5ad);">
-                  Vesper is free and ad-free. If it helps your church or choir, you can scan or screenshot this GCash / InstaPay QR code to support ongoing development.
+            <div class="donate-inline-card">
+              <button type="button" class="qr-trigger-frame" data-open-qr-fullscreen aria-label="Open GCash QR code full screen">
+                <span class="qr-badge">GCash / InstaPay</span>
+                <div class="qr-white-box">
+                  <img src="/gcash-donate-qr.png" alt="GCash / InstaPay Donation QR Code for Kael">
+                </div>
+                <span class="qr-hint">Tap to view full screen</span>
+              </button>
+              <div class="donate-inline-body">
+                <span class="student-dev-pill">Student Developer</span>
+                <h4>Support Vesper</h4>
+                <p>
+                  Hi! I'm <strong>Kael</strong>, a student developer building Vesper to stay free and ad-free for churches and choirs. Any voluntary support helps cover development tools and testing devices.
                 </p>
+                <div class="donate-inline-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-open-qr-fullscreen>Full Screen QR</button>
+                  <a href="/donate" class="btn btn-secondary btn-sm">Open Donate Page</a>
+                </div>
               </div>
             </div>
           </div>
@@ -408,6 +420,7 @@
         </div>
         <div class="footer-col">
           <h4>Support &amp; Community</h4>
+          <a href="/donate">Support / Donate</a>
           <a href="https://www.facebook.com/1521247731070759" target="_blank" rel="noopener noreferrer">Vesper Facebook Page</a>
           <a href="mailto:delapuertaroniel@gmail.com">Email: delapuertaroniel@gmail.com</a>
         </div>
@@ -424,5 +437,26 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+
+  <div id="qr-lightbox" class="qr-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="qr-lightbox-title">
+    <div class="qr-lightbox-panel">
+      <div class="qr-lightbox-head">
+        <div>
+          <span class="student-dev-pill">Student Developer</span>
+          <h3 id="qr-lightbox-title">Scan to Support Vesper</h3>
+        </div>
+        <button type="button" id="qr-lightbox-close" class="qr-close-btn" aria-label="Close full screen QR">&times;</button>
+      </div>
+      <div class="qr-lightbox-frame">
+        <img src="/gcash-donate-qr.png" alt="Full Screen GCash / InstaPay Donation QR Code">
+      </div>
+      <p class="qr-lightbox-note">Scan with GCash, Maya, or any InstaPay-enabled bank app — or save the QR image to upload inside GCash.</p>
+      <div class="qr-lightbox-actions">
+        <a href="/gcash-donate-qr.png" download="Vesper-GCash-Donate-QR.png" class="btn btn-primary btn-sm">Save QR Image</a>
+        <button type="button" id="qr-lightbox-done" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

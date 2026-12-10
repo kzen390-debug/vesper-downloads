@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Vesper — Donate to a Student Developer</title>
+  <meta name="description" content="Support Kael, a student developer building Vesper — an offline-first worship projection and ChoirSync Android app kept free and ad-free for churches and choirs.">
+  <meta name="theme-color" content="#0E1014">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/vesper-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Vesper Home">
+        <img src="/favicon.svg" alt="" width="28" height="28" style="display:block;border-radius:7px;">
+        <span class="brand-name">Vesper</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/#download">Download</a>
+        <a href="/#features">Features</a>
+        <a href="/donate" class="nav-donate-link" aria-current="page">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="donate-hero">
+    <div class="container">
+      <div class="section-head" style="text-align:left;max-width:680px;margin:0;">
+        <span class="student-dev-pill">Student Developer</span>
+        <h1 class="hero-title" style="margin-top:0.85rem;font-size:clamp(2.2rem,5vw,3.3rem);">Support Vesper</h1>
+        <p class="section-lead" style="margin-top:0.75rem;">
+          Vesper is built and maintained independently by a student developer so churches, worship teams, and choirs can use it completely free and ad-free.
+        </p>
+      </div>
+
+      <div class="donate-grid">
+        <div class="donate-story-card">
+          <h2 style="margin-top:0;">Hi, I'm Kael</h2>
+          <p class="about-copy">
+            I'm a <strong>student developer</strong> creating Vesper to make offline Scripture projection, hymn lyrics, and multi-part ChoirSync rehearsals simple and reliable — even without internet.
+          </p>
+          <p class="about-copy">
+            Vesper will always stay free with no ads or accounts. If Vesper has been a blessing to your church or choir and you'd like to help cover development tools, testing devices, and updates, any voluntary gift means a lot!
+          </p>
+          <p class="about-copy" style="margin-bottom:0.5rem;">
+            Found a bug, have a feature request, or need help setting up Vesper for your ministry? Reach out anytime:
+          </p>
+          <div class="donate-contact-grid">
+            <a href="mailto:delapuertaroniel@gmail.com" class="btn btn-secondary btn-sm">Email: delapuertaroniel@gmail.com</a>
+            <a href="https://www.facebook.com/1521247731070759" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Vesper Facebook Page</a>
+          </div>
+        </div>
+
+        <div class="donate-qr-showcase">
+          <span class="qr-badge">GCash / InstaPay QR</span>
+          <button type="button" class="qr-trigger-frame" data-open-qr-fullscreen aria-label="Open GCash QR code in full screen">
+            <div class="qr-white-box">
+              <img src="/gcash-donate-qr.png" alt="GCash / InstaPay Donation QR Code for Kael">
+            </div>
+            <span class="qr-hint">Tap QR code to enlarge full screen</span>
+          </button>
+          <div class="donate-inline-actions" style="justify-content:center;">
+            <button type="button" class="btn btn-primary btn-sm" data-open-qr-fullscreen>Full Screen QR</button>
+            <a href="/gcash-donate-qr.png" download="Vesper-GCash-Donate-QR.png" class="btn btn-secondary btn-sm">Save QR Image</a>
+          </div>
+          <p class="qr-lightbox-note">
+            Scan directly with GCash, Maya, or any InstaPay banking app — or tap <strong>Save QR Image</strong> to upload inside GCash.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <p style="margin:0;">© <span id="footer-year">2026</span> Vesper. Built by Kael, Student Developer.</p>
+      <a href="/" style="color:var(--gold,#d4af6a);text-decoration:none;font-size:0.9rem;">← Back to Download Portal</a>
+    </div>
+  </footer>
+
+  <div id="qr-lightbox" class="qr-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="qr-lightbox-title">
+    <div class="qr-lightbox-panel">
+      <div class="qr-lightbox-head">
+        <div>
+          <span class="student-dev-pill">Student Developer</span>
+          <h3 id="qr-lightbox-title">Scan to Support Vesper</h3>
+        </div>
+        <button type="button" id="qr-lightbox-close" class="qr-close-btn" aria-label="Close full screen QR">&times;</button>
+      </div>
+      <div class="qr-lightbox-frame">
+        <img src="/gcash-donate-qr.png" alt="Full Screen GCash / InstaPay Donation QR Code">
+      </div>
+      <p class="qr-lightbox-note">Scan with GCash, Maya, or any InstaPay-enabled bank app — or save the QR image to upload inside GCash.</p>
+      <div class="qr-lightbox-actions">
+        <a href="/gcash-donate-qr.png" download="Vesper-GCash-Donate-QR.png" class="btn btn-primary btn-sm">Save QR Image</a>
+        <button type="button" id="qr-lightbox-done" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initDonatePage() {
+      const yr = document.getElementById("footer-year");
+      if (yr) yr.textContent = String(new Date().getFullYear());
+      const lightbox = document.getElementById("qr-lightbox");
+      const openBtns = document.querySelectorAll("[data-open-qr-fullscreen]");
+      const closeBtn = document.getElementById("qr-lightbox-close");
+      const doneBtn = document.getElementById("qr-lightbox-done");
+      const open = () => { lightbox.classList.remove("hidden"); document.body.style.overflow = "hidden"; };
+      const close = () => { lightbox.classList.add("hidden"); document.body.style.overflow = ""; };
+      openBtns.forEach((b) => b.addEventListener("click", open));
+      if (closeBtn) closeBtn.addEventListener("click", close);
+      if (doneBtn) doneBtn.addEventListener("click", close);
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.classList.contains("hidden")) close(); });
+    })();
+  </script>
+</body>
+</html>

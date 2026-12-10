@@ -177,3 +177,32 @@ if (els.retryBtn) {
 
 initNavigation();
 loadLatestRelease();
+
+
+// Full-Screen Donation QR Lightbox
+(function initQrLightbox() {
+  const lightbox = document.getElementById("qr-lightbox");
+  if (!lightbox) return;
+  const openBtns = document.querySelectorAll("[data-open-qr-fullscreen]");
+  const closeBtn = document.getElementById("qr-lightbox-close");
+  const doneBtn = document.getElementById("qr-lightbox-done");
+
+  const open = () => {
+    lightbox.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  };
+  const close = () => {
+    lightbox.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+
+  openBtns.forEach((btn) => btn.addEventListener("click", open));
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  if (doneBtn) doneBtn.addEventListener("click", close);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.classList.contains("hidden")) close();
+  });
+})();
