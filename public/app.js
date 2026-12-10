@@ -88,7 +88,7 @@ function renderRelease(release) {
     return;
   }
 
-  setDownloadLinks(downloadUrl, apkName);
+  setDownloadLinks("/api/download?h=1", apkName);
 
   const totalDownloads = release.downloads?.total;
   const formattedDownloads = formatDownloads(totalDownloads);

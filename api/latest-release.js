@@ -58,11 +58,14 @@ function countReleaseApkDownloads(release) {
   if (!release || release.draft || release.prerelease || !Array.isArray(release.assets)) {
     return 0;
   }
-  return release.assets.reduce((sum, asset) => {
-    if (!isReleaseApkAsset(asset)) return sum;
-    const count = Number(asset.download_count);
-    return sum + (Number.isFinite(count) && count > 0 ? count : 0);
-  }, 0);
+  const latestAlias = release.assets.find(
+    (asset) => isReleaseApkAsset(asset) && asset.name.toLowerCase() === "vesper-latest.apk"
+  );
+  if (latestAlias) {
+    const count = Number(latestAlias.download_count);
+    return Number.isFinite(count) && count > 0 ? count : 0;
+  }
+  return 0;
 }
 
 function countTotalApkDownloads(releases) {
